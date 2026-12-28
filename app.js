@@ -2,7 +2,7 @@
    장부 주소는 이 휴대전화의 브라우저에만 저장한다. 주소를 알아도 등록한 Google 계정이 아니면 서버가 막는다. */
 (function () {
   var $ = function (i) { return document.getElementById(i); }, KEY = 'taxi.launch', OK = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]{20,}\/exec$/, url = '', ask = null;
-  function clean(s) { s = String(s || '').trim().replace(/[?#].*$/, ''); if (/^[\w-]{20,}$/.test(s)) s = 'https://script.google.com/macros/s/' + s + '/exec'; return OK.test(s) ? s : ''; }
+  function clean(s) { s = String(s || '').trim(); if (/^[\w-]{20,}$/.test(s)) s = 'https://script.google.com/macros/s/' + s + '/exec'; return OK.test(s.replace(/[?#].*$/, '')) ? s : ''; }
   function put(s) { try { localStorage.setItem(KEY, s); return localStorage.getItem(KEY) === s; } catch (e) { return false; } }
   function draw() { $('ready').hidden = !url; $('setup').hidden = !!url; $('chg').hidden = !url; $('inst').hidden = !ask; $('off').hidden = navigator.onLine; }
   // 딸이 보내 준 설정 링크(…/#배포번호). # 뒤는 서버로 전송되지 않고, 읽은 뒤 주소창에서 지운다
