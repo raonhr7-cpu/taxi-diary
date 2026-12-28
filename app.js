@@ -10,7 +10,7 @@
   try { url = clean(localStorage.getItem(KEY)); } catch (e) { } if (!url && h) url = h;
   $('save').onclick = function () { var u = clean($('url').value); $('bad').hidden = !!u; if (!u) return; url = u; put(u); draw(); };
   $('chg').onclick = function () { $('url').value = url; url = ''; draw(); };
-  $('open').onclick = function () { if (navigator.onLine) location.href = url; else draw(); };
+  $('open').onclick = function () { if (navigator.onLine) window.open(url, '_blank', 'noopener,noreferrer'); else draw(); };
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; draw(); }); addEventListener('appinstalled', function () { ask = null; draw(); });
   $('inst').onclick = function () { if (ask) { ask.prompt(); ask = null; draw(); } };
   addEventListener('online', draw); addEventListener('offline', draw); draw();
